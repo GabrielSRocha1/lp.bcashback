@@ -309,38 +309,97 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 110
 .modal::before{content:"";position:absolute;top:0;left:32px;right:32px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--blue),transparent)}
 .x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut);transition:.2s}
 .x:hover{color:var(--txt);border-color:var(--line2)}
-.m-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.m-head .lgo{width:46px}
-.modal h3{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em;padding-right:30px}
-.modal .ms{color:var(--mut);font-size:14px;margin:10px 0 22px}
-.fld{margin-bottom:14px}
-.fld label{display:block;font-size:12.5px;font-weight:700;color:#C3C9D6;margin-bottom:7px}
-.fld input,.fld select{width:100%;height:50px;padding:0 15px;border-radius:13px;background:#08090C;border:1px solid var(--line2);outline:none;font-size:15px;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
-.fld select{background-image:linear-gradient(45deg,transparent 50%,#9AA3B5 50%),linear-gradient(135deg,#9AA3B5 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
-.fld select option{background:#0C0D12}
-.fld input::placeholder{color:#5A6175}
-.fld input:focus,.fld select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.18)}
-.fld.err input,.fld.err select{border-color:var(--red);box-shadow:0 0 0 4px rgba(239,68,68,.12)}
-.fld .em{display:none;font-size:12px;color:#F87171;margin-top:6px}
-.fld.err .em{display:block}
-.submit{width:100%;margin-top:8px;padding:18px;font-size:15px}
-.submit[disabled]{opacity:.8;cursor:wait}
-.priv{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:var(--mut2);margin-top:14px}
-.priv svg{width:14px;height:14px}
-.ok{display:none;text-align:center;padding:10px 0}
-.ok.show{display:block}
-.ok .big{width:84px;height:84px;margin:6px auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(0,230,118,.12);border:2px solid var(--green);color:var(--green);animation:pop .5s var(--ease)}
-.ok .big svg{width:40px;height:40px;stroke-width:3}
+/* Quiz conversacional de agendamento */
+.modal.chat{max-width:560px;height:min(780px,calc(100dvh - 40px));padding:0;display:flex;flex-direction:column;overflow:hidden}
+.modal.chat::before{left:40px;right:40px;z-index:2}
+.qz-re{right:62px}
+.qz-head{display:flex;align-items:center;gap:12px;padding:15px 112px 15px 18px;border-bottom:1px solid var(--line);flex:none}
+.qz-head b{display:block;font-size:15px;font-weight:800;line-height:1.25}
+.qz-head small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.qz-head small i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,230,118,.18)}
+.qz-av{width:42px;height:42px;border-radius:50%;flex:none;background:#050506;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden}
+.qz-av img{width:100%;height:100%;object-fit:cover}
+.qz-av svg{width:72%}
+.qz-body{flex:1;min-height:0;overflow-y:auto;padding:20px 16px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.qz-row{display:flex;align-items:flex-end;gap:9px;animation:qzIn .35s var(--ease)}
+.qz-row .qz-av{width:32px;height:32px}
+.qz-b{background:#ECEEF2;color:#15171D;padding:11px 15px;border-radius:18px 18px 18px 6px;font-size:14.5px;line-height:1.5;max-width:min(420px,82%);overflow-wrap:anywhere}
+.qz-b b{font-weight:800}
+.qz-row.me{justify-content:flex-end}
+.qz-row.me .qz-b{background:var(--green);color:#000;font-weight:600;border-radius:18px 18px 6px 18px}
+.qz-row.typing .qz-b{display:flex;gap:5px;padding:15px 16px}
+.qz-row.typing span{width:7px;height:7px;border-radius:50%;background:#8A91A2;animation:qzDot 1.1s infinite}
+.qz-row.typing span:nth-child(2){animation-delay:.15s}.qz-row.typing span:nth-child(3){animation-delay:.3s}
+@keyframes qzDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@keyframes qzIn{from{opacity:0;transform:translateY(8px)}}
+.qz-dock{flex:none;border-top:1px solid var(--line);padding:12px 14px;background:#0C0D12}
+.qz-dock:empty{display:none}
+.qz-form{display:flex;gap:8px;align-items:center}
+.qz-in{flex:1;min-width:0;width:100%;height:48px;padding:0 18px;border-radius:999px;background:#08090C;border:1px solid var(--line2);outline:none;font-size:16px;color:var(--txt);transition:border-color .2s,box-shadow .2s}
+.qz-in::placeholder{color:#5A6175}
+.qz-in:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.18)}
+.qz-in.err{border-color:var(--red);box-shadow:0 0 0 4px rgba(239,68,68,.12)}
+.qz-ddi{height:48px;flex:none;width:104px;padding:0 10px;border-radius:999px;background:#08090C;border:1px solid var(--line2);color:var(--txt);font-size:15px;outline:none}
+.qz-ddi option{background:#0C0D12}
+.qz-send{width:48px;height:48px;flex:none;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;transition:transform .2s}
+.qz-send:hover{transform:scale(1.06)}
+.qz-send svg{width:20px;height:20px}
+.qz-err{font-size:12.5px;color:#F87171;margin:8px 8px 0}
+.qz-err:empty{display:none}
+.qz-skip{display:block;margin:10px auto 0;font-size:13px;font-weight:700;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.qz-skip:hover{color:var(--txt)}
+.qz-search{height:42px;margin-bottom:10px;font-size:15px}
+.qz-opts{display:flex;flex-wrap:wrap;gap:8px;max-height:196px;overflow-y:auto;padding:2px}
+.qz-opt{padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:700;color:var(--txt);line-height:1.3;transition:border-color .2s,color .2s,background .2s}
+.qz-opt:hover,.qz-opt:focus-visible{border-color:var(--green);color:var(--green);background:rgba(0,230,118,.06);outline:none}
+.qz-opt.new{border-style:dashed}
+.qz-legal{flex:none;text-align:center;font-size:11.5px;line-height:1.5;color:var(--mut2);padding:8px 16px 12px;border-top:1px solid var(--line)}
+.qz-dock:empty+.qz-legal{border-top:1px solid var(--line)}
+.qz-legal a{text-decoration:underline;text-underline-offset:2px}
+.qz-legal a:hover{color:var(--txt)}
+/* Card de agendamento */
+.qz-card{margin:4px 0 4px 41px;background:#0B0D12;border:1px solid var(--line2);border-radius:20px;padding:18px;animation:qzIn .4s var(--ease)}
+.cal-t{font-size:16.5px;font-weight:800;line-height:1.3}
+.cal-s{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);margin-top:3px}
+.cal-s i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.cal-nav b{font-size:14.5px;font-weight:800}
+.cal-nav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--txt)}
+.cal-nav button svg{width:16px;height:16px}
+.cal-nav .prev svg{transform:rotate(180deg)}
+.cal-nav button[disabled]{opacity:.25;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid .wd{font-size:11px;font-weight:800;color:var(--mut2);padding:2px 0 4px}
+.cal-d{aspect-ratio:1;width:min(42px,100%);margin:auto;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:700;color:#454B5C;position:relative}
+.cal-d.av{color:var(--txt);background:rgba(0,230,118,.09);cursor:pointer;transition:background .2s,color .2s}
+.cal-d.av:hover{background:rgba(0,230,118,.22)}
+.cal-d.today::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.cal-d.today{box-shadow:inset 0 0 0 1.5px rgba(255,212,0,.7)}
+.cal-d.sel{background:var(--green);color:#000}
+.cal-now{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);margin-top:12px}
+.cal-now svg{width:14px;height:14px;color:var(--gold)}
+.cal-h{font-size:13px;font-weight:700;color:#C3C9D6;margin-top:16px}
+.cal-slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cal-slot{padding:9px 17px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:800;color:var(--txt);transition:border-color .2s,color .2s}
+.cal-slot:hover,.cal-slot:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.cal-empty{font-size:13px;color:var(--mut2);margin-top:12px}
+.qz-conf,.qz-done{text-align:center;padding:6px 2px 2px}
+.qz-conf .ic-r,.qz-done .ic-r{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;animation:pop .5s var(--ease)}
+.qz-conf .ic-r{background:rgba(255,212,0,.1);border:2px solid var(--gold);color:var(--gold)}
+.qz-done .ic-r{background:rgba(0,230,118,.12);border:2px solid var(--green);color:var(--green)}
+.qz-conf .ic-r svg,.qz-done .ic-r svg{width:28px;height:28px;stroke-width:2.6}
+.qz-conf h4,.qz-done h4{font-size:19px;font-weight:800;line-height:1.25}
+.qz-when{display:inline-block;margin:10px 0 12px;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line2);font-size:14px;font-weight:800}
+.qz-when::first-letter{text-transform:uppercase}
+.qz-conf p,.qz-done p{font-size:14px;color:var(--mut);margin-bottom:16px}
+.qz-acts{display:grid;gap:10px}
+.qz-acts .btn{width:100%;padding:15px 18px;font-size:14px}
+.qz-acts .btn[disabled]{opacity:.8;cursor:wait}
+.qz-link{margin-top:12px;padding:12px;border-radius:14px;background:#08090C;border:1px solid var(--line2);font-size:13px;text-align:left;display:flex;gap:10px;align-items:center}
+.qz-link a{flex:1;min-width:0;color:#7DA2FF;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qz-link button{flex:none;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);font-size:12.5px;font-weight:800;color:var(--txt)}
+.qz-link span{color:var(--mut)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
-.ok h3{padding:0}
-.ok p{color:var(--mut);font-size:14.5px;margin:10px 0 18px}
-.ok .sum{text-align:left;background:#08090C;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;display:grid;gap:6px;margin-bottom:18px}
-.ok .sum div{display:flex;justify-content:space-between;gap:12px}
-.ok .sum span{color:var(--mut)}
-.ok .sum b{text-align:right;word-break:break-word}
-.redir{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:10px}
-.redir i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:6px}
-.redir-t{font-size:12.5px;color:var(--mut)}
 
 /* Reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -391,6 +450,8 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 110
   .modal{padding:26px 20px;border-radius:22px}
   .ov{align-items:flex-end;padding:0}
   .modal{max-height:94dvh;border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .modal.chat{height:94dvh;max-height:94dvh;border-radius:22px 22px 0 0}
+  .qz-card{margin-left:0;padding:16px 14px}
   .cta-row .btn-cta.lg{width:100%}
   .conv{grid-template-columns:repeat(2,1fr)}
 }
@@ -824,64 +885,29 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 110
 <div class="fab" id="fab"><button class="btn btn-cta glow" data-open-modal>CONTRATAR AGORA <svg class="i"><use href="#i-arrow"/></svg></button></div>
 <div class="mbar" id="mbar"><div class="t"><b>Pacote B.Cashback</b>Ativação imediata</div><button class="btn btn-cta" data-open-modal>CONTRATAR AGORA</button></div>
 
-<!-- ============ MODAL DE CONTRATAÇÃO ============ -->
+<!-- ============ MODAL · QUIZ DE AGENDAMENTO ============ -->
 <div class="ov" id="ov" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal chat" role="dialog" aria-modal="true" aria-labelledby="qzName">
+    <button class="x qz-re" type="button" id="qzRestart" aria-label="Recomeçar conversa" title="Recomeçar conversa"><svg class="i"><use href="#i-refresh"/></svg></button>
     <button class="x" type="button" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-
-    <div id="formView">
-      <div class="m-head"><svg class="lgo logo-b" aria-hidden="true"><use href="#logo-b"/></svg></div>
-      <h3 id="mTitle">Ative o Ecossistema B.Cashback na sua Loja</h3>
-      <p class="ms">Preencha em 30 segundos. Um especialista confirma a ativação pelo WhatsApp.</p>
-      <form id="leadForm" novalidate>
-        <div class="fld" data-f="nome">
-          <label for="nome">Nome do Responsável</label>
-          <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required>
-          <div class="em">Informe o nome do responsável.</div>
-        </div>
-        <div class="fld" data-f="empresa">
-          <label for="empresa">Nome da Empresa/Loja</label>
-          <input id="empresa" name="empresa" type="text" autocomplete="organization" placeholder="Ex.: Minha Loja Ltda." required>
-          <div class="em">Informe o nome da empresa ou loja.</div>
-        </div>
-        <div class="fld" data-f="whatsapp">
-          <label for="whatsapp">WhatsApp (com DDI/DDD)</label>
-          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+55 (11) 91234-5678" required>
-          <div class="em">Informe um WhatsApp válido com DDI e DDD.</div>
-        </div>
-        <div class="fld" data-f="segmento">
-          <label for="segmento">Segmento de Atuação</label>
-          <select id="segmento" name="segmento" required>
-            <option value="">Selecione o segmento</option>
-            <option>Moda e Acessórios</option>
-            <option>Alimentação e Restaurantes</option>
-            <option>Supermercado e Conveniência</option>
-            <option>Eletrônicos e Tecnologia</option>
-            <option>Saúde, Beleza e Estética</option>
-            <option>Farmácia</option>
-            <option>Serviços</option>
-            <option>Clube Esportivo</option>
-            <option>Outro</option>
-          </select>
-          <div class="em">Selecione o segmento de atuação.</div>
-        </div>
-        <button class="btn btn-cta submit" type="submit" id="submitBtn">FINALIZAR CONTRATAÇÃO AGORA</button>
-        <div class="priv"><svg class="i"><use href="#i-lock"/></svg>Seus dados são usados apenas para a ativação.</div>
-      </form>
+    <div class="qz-head">
+      <div class="qz-av" data-qz-av></div>
+      <div><b id="qzName">B.Cashback</b><small><i></i>Especialista online agora</small></div>
     </div>
-
-    <div class="ok" id="okView" role="status" aria-live="polite">
-      <div class="big"><svg class="i"><use href="#i-check"/></svg></div>
-      <h3>Contratação registrada!</h3>
-      <p id="okMsg">Recebemos seus dados. Estamos preparando a ativação do seu ecossistema.</p>
-      <div class="sum" id="okSum"></div>
-      <div class="redir"><i id="redirBar"></i></div>
-      <div class="redir-t" id="redirTxt">Redirecionando para o atendimento…</div>
-      <button class="btn btn-ghost" type="button" data-close style="margin-top:18px;width:100%">Voltar à página</button>
-    </div>
+    <div class="qz-body" id="qzBody" role="log" aria-live="polite"></div>
+    <div class="qz-dock" id="qzDock"></div>
+    <div class="qz-legal">Seus dados estão protegidos. Ao continuar, você concorda com a <a href="#" data-qz-legal="privacy">Política de Privacidade</a> e os <a href="#" data-qz-legal="terms">Termos de Consentimento</a>.</div>
   </div>
 </div>
 
+<script>
+/* Configuração da captação (ver integracao/google-apps-script.gs) */
+window.BCB_CONFIG = {
+  leadEndpoint: "https://script.google.com/macros/s/AKfycbwcXG8kqdeqw-M52mP7PXcDsu54vpxKAgjCUoHBPxZxWlBdbJxYscK8GeZ0k6dfuek/exec",
+  whatsappNumber: "5545998820299",
+  meetingDurationMin: 30
+};
+</script>
 <script>
 (function(){
   "use strict";
@@ -966,21 +992,47 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 110
   /* Links institucionais sem página publicada */
   $$("[data-legal]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();document.getElementById("aviso").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})})});
 
-  /* ===== Modal ===== */
-  var ov=$("#ov"), form=$("#leadForm"), formView=$("#formView"), okView=$("#okView"), lastFocus=null, redirTimer=null;
+  /* ===== Modal + Quiz conversacional de agendamento =====
+     Configuração (window.BCB_CONFIG, definido antes deste script):
+       leadEndpoint   URL do Web App do Google Apps Script (ver integracao/google-apps-script.gs)
+       whatsappNumber número que recebe a confirmação, só dígitos com DDI. Ex.: "5511999999999"
+       meetingLink    link fixo de sala (opcional). O normal é o Apps Script devolver um link
+                      individual do Google Meet por reunião (campo meetingLink da resposta)
+       meetingDurationMin  duração do evento criado na agenda
+       privacyUrl / termsUrl  páginas legais. Vazio = rola até o aviso legal da página
+       avatar         URL da foto do especialista. Vazio = logo B.Cashback
+       brand, slots, daysAhead, workDays  opcionais
+     Sem leadEndpoint, nenhum dado sai do navegador. */
+  var QZ = Object.assign({
+    brand:"B.Cashback", avatar:"", whatsappNumber:"", meetingLink:"", privacyUrl:"", termsUrl:"",
+    meetingDurationMin:30, slots:["09:30","10:00","11:00","14:00","15:00","16:00","18:00"], daysAhead:30, workDays:[1,2,3,4,5]
+  }, CFG);
+
+  var SEGMENTOS=["Marketing","Agronegócio","Alimentação","Automotivo","Estética","Engenharia/Construção","Consultoria","E-commerce","Moda e Acessórios","Supermercado e Conveniência","Saúde e Farmácia","Eletrônicos e Tecnologia","Educação","Serviços","Clube Esportivo","Outros"];
+  var CARGOS=["Sócio ou Fundador","Presidente ou CEO","C-Level","Diretor","Gerente","Analista","Outro"];
+  var FATURAMENTO=["Não faturo","Até R$ 60 mil","R$ 60 mil a R$ 250 mil","R$ 250 mil a R$ 500 mil","R$ 500 mil a R$ 1 milhão","R$ 1 milhão a R$ 2,5 milhões","R$ 2,5 milhões a R$ 5 milhões","R$ 5 milhões+"];
+  var DDIS=[["🇧🇷","55"],["🇵🇹","351"],["🇺🇸","1"],["🇦🇷","54"],["🇵🇾","595"],["🇺🇾","598"],["🇨🇱","56"],["🇨🇴","57"],["🇲🇽","52"],["🇪🇸","34"]];
+
+  var ov=$("#ov"), qzBody=$("#qzBody"), qzDock=$("#qzDock"), lastFocus=null;
+  function newId(){return "BCB-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+  var S={leadId:newId()}, token=0, started=false, nowTimer=null;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function avatarHTML(){return QZ.avatar?'<img src="'+esc(QZ.avatar)+'" alt="">':'<svg class="lgo logo-b" aria-hidden="true"><use href="#logo-b"/></svg>'}
+  $("[data-qz-av]").innerHTML=avatarHTML(); $("#qzName").textContent=QZ.brand;
+
   function focusables(){return $$('button,[href],input,select,[tabindex]:not([tabindex="-1"])',ov).filter(function(el){return el.offsetParent!==null && !el.disabled})}
   function openModal(e){
     if(e)e.preventDefault();
     closeMenu(); lastFocus=document.activeElement;
     ov.classList.add("open"); ov.setAttribute("aria-hidden","false");
     document.documentElement.style.overflow="hidden";
-    setTimeout(function(){var f=formView.style.display==="none"?$("[data-close]",okView):$("#nome");f&&f.focus()},80);
+    if(!started){started=true;run()}
+    setTimeout(function(){var f=$("input,.qz-opt",qzDock)||$("[data-close]",ov);f&&f.focus({preventScroll:true})},80);
   }
   function closeModal(){
     ov.classList.remove("open"); ov.setAttribute("aria-hidden","true");
     document.documentElement.style.overflow="";
-    if(redirTimer){clearInterval(redirTimer);redirTimer=null}
-    if(okView.classList.contains("show")){setTimeout(resetForm,300)}
     if(lastFocus&&lastFocus.focus)lastFocus.focus();
   }
   $$("[data-open-modal]").forEach(function(b){b.addEventListener("click",openModal)});
@@ -993,79 +1045,250 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:64px 0 110
       if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
       else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
   });
-
-  /* Máscara de WhatsApp: +DDI (DDD) número */
-  var wa=$("#whatsapp");
-  function maskPhone(v){
-    var d=v.replace(/\D/g,"").slice(0,15);
-    if(!d)return "";
-    if(d.indexOf("55")===0 && d.length<=13){
-      var r="+55";
-      if(d.length>2) r+=" ("+d.slice(2,4);
-      if(d.length>=4) r+=")";
-      if(d.length>4){var n=d.slice(4); r+=" "+(n.length>8?n.slice(0,5)+"-"+n.slice(5):n.length>4?n.slice(0,4)+"-"+n.slice(4):n)}
-      return r;
-    }
-    return "+"+d;
-  }
-  wa.addEventListener("input",function(){var p=wa.selectionStart===wa.value.length;wa.value=maskPhone(wa.value);if(p)wa.setSelectionRange(wa.value.length,wa.value.length)});
-
-  function validate(){
-    var ok=true, data={
-      nome:$("#nome").value.trim(), empresa:$("#empresa").value.trim(),
-      whatsapp:wa.value.trim(), segmento:$("#segmento").value
-    };
-    var digits=data.whatsapp.replace(/\D/g,"");
-    var rules={
-      nome: data.nome.length>=3,
-      empresa: data.empresa.length>=2,
-      whatsapp: digits.length>=11 && digits.length<=15,
-      segmento: !!data.segmento
-    };
-    var first=null;
-    Object.keys(rules).forEach(function(k){
-      var f=$('[data-f="'+k+'"]',form); f.classList.toggle("err",!rules[k]);
-      if(!rules[k]){ok=false;if(!first)first=f}
-    });
-    if(first)$("input,select",first).focus();
-    return ok?data:null;
-  }
-  $$("input,select",form).forEach(function(el){el.addEventListener("input",function(){el.closest(".fld").classList.remove("err")});el.addEventListener("change",function(){el.closest(".fld").classList.remove("err")})});
-
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-
-  function showSuccess(data){
-    formView.style.display="none"; okView.classList.add("show");
-    $("#okMsg").textContent="Obrigado, "+data.nome.split(" ")[0]+"! Recebemos seus dados e estamos preparando a ativação da "+data.empresa+".";
-    $("#okSum").innerHTML=
-      "<div><span>Responsável</span><b>"+esc(data.nome)+"</b></div>"+
-      "<div><span>Empresa/Loja</span><b>"+esc(data.empresa)+"</b></div>"+
-      "<div><span>WhatsApp</span><b>"+esc(data.whatsapp)+"</b></div>"+
-      "<div><span>Segmento</span><b>"+esc(data.segmento)+"</b></div>"+
-      "<div><span>Protocolo</span><b>BCB-"+Date.now().toString(36).toUpperCase()+"</b></div>";
-    var bar=$("#redirBar"), txt=$("#redirTxt"), t=0, total=40;
-    bar.style.width="0";
-    redirTimer=setInterval(function(){
-      t++; bar.style.width=(t/total*100)+"%";
-      var s=Math.ceil((total-t)/10); txt.textContent=s>0?"Redirecionando para o checkout/atendimento em "+s+"s…":"Conectado. Um especialista vai falar com você no WhatsApp informado.";
-      if(t>=total){clearInterval(redirTimer);redirTimer=null; if(CFG.redirectUrl){window.location.href=CFG.redirectUrl}}
-    },100);
-    var f=$("[data-close]",okView); f&&f.focus();
-  }
-  function resetForm(){form.reset();formView.style.display="";okView.classList.remove("show");var b=$("#submitBtn");b.disabled=false;b.textContent="FINALIZAR CONTRATAÇÃO AGORA"}
-
-  form.addEventListener("submit",function(e){
+  $$("[data-qz-legal]",ov).forEach(function(a){a.addEventListener("click",function(e){
     e.preventDefault();
-    var data=validate(); if(!data)return;
-    var b=$("#submitBtn"); b.disabled=true; b.innerHTML='<span class="spin"></span>PROCESSANDO…';
-    var payload=Object.assign({origem:"landing-bcashback",enviadoEm:new Date().toISOString()},data);
-    var done=function(){showSuccess(data)};
-    if(CFG.leadEndpoint && window.fetch){
-      fetch(CFG.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-        .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);done()})
-        .catch(function(){b.disabled=false;b.textContent="TENTAR NOVAMENTE";alert("Não foi possível enviar agora. Verifique sua conexão e tente novamente.")});
-    } else setTimeout(done,1200);
+    var url=a.getAttribute("data-qz-legal")==="privacy"?QZ.privacyUrl:QZ.termsUrl;
+    if(url){window.open(url,"_blank","noopener");return}
+    closeModal(); document.getElementById("aviso").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  })});
+  $("#qzRestart").addEventListener("click",function(){
+    token++; S={leadId:newId()}; qzBody.innerHTML=""; qzDock.innerHTML="";
+    if(nowTimer){clearInterval(nowTimer);nowTimer=null}
+    run();
   });
+
+  /* --- Mensagens --- */
+  function wait(ms){var t=token;return new Promise(function(res,rej){setTimeout(function(){t===token?res():rej("cancel")},ms)})}
+  function scrollEnd(){qzBody.scrollTop=qzBody.scrollHeight}
+  function addRow(kind,html){
+    var r=document.createElement("div"); r.className="qz-row "+kind;
+    r.innerHTML=(kind==="me"?"":'<div class="qz-av">'+avatarHTML()+'</div>')+'<div class="qz-b">'+html+'</div>';
+    qzBody.appendChild(r); scrollEnd(); return r;
+  }
+  function say(html){
+    var row=addRow("typing",'<span></span><span></span><span></span>');
+    var len=html.replace(/<[^>]+>/g,"").length;
+    return wait(reduce?250:Math.min(1700,550+len*13)).then(function(){row.remove();addRow("bot",html);return wait(reduce?60:260)},function(e){row.remove();throw e});
+  }
+  function me(text){addRow("me",esc(text))}
+
+  /* --- Entradas --- */
+  var SEND='<svg class="i"><use href="#i-arrow"/></svg>';
+  function dock(html){qzDock.innerHTML=html;scrollEnd()}
+  function clearDock(){qzDock.innerHTML=""}
+  function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+
+  function askText(o){
+    return new Promise(function(res){
+      dock('<form class="qz-form" novalidate><input class="qz-in" type="'+(o.type||"text")+'" inputmode="'+(o.inputmode||"text")+'" autocomplete="'+(o.autocomplete||"off")+'" placeholder="'+esc(o.placeholder)+'" aria-label="'+esc(o.placeholder)+'" enterkeyhint="send"><button class="qz-send" type="submit" aria-label="Enviar">'+SEND+'</button></form><div class="qz-err" role="alert"></div>'+(o.skip?'<button class="qz-skip" type="button">'+esc(o.skip)+'</button>':""));
+      var f=$("form",qzDock), i=$("input",qzDock), er=$(".qz-err",qzDock);
+      i.focus({preventScroll:true});
+      i.addEventListener("input",function(){i.classList.remove("err");er.textContent=""});
+      f.addEventListener("submit",function(e){
+        e.preventDefault(); var v=i.value.trim().replace(/\s+/g," "), msg=o.validate&&o.validate(v);
+        if(msg){i.classList.add("err");er.textContent=msg;i.focus();return}
+        clearDock(); res(v);
+      });
+      if(o.skip)$(".qz-skip",qzDock).addEventListener("click",function(){clearDock();res("")});
+    });
+  }
+
+  function maskBR(d){
+    d=d.slice(0,11); if(!d)return "";
+    var r="("+d.slice(0,2); if(d.length<2)return r; r+=") ";
+    var n=d.slice(2); return r+(n.length>8?n.slice(0,5)+"-"+n.slice(5):n.length>4?n.slice(0,4)+"-"+n.slice(4):n);
+  }
+  function askPhone(){
+    return new Promise(function(res){
+      dock('<form class="qz-form" novalidate><select class="qz-ddi" aria-label="Código do país">'+DDIS.map(function(x){return '<option value="'+x[1]+'">'+x[0]+' +'+x[1]+'</option>'}).join("")+'</select><input class="qz-in" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" aria-label="WhatsApp com DDD" enterkeyhint="send"><button class="qz-send" type="submit" aria-label="Enviar">'+SEND+'</button></form><div class="qz-err" role="alert"></div>');
+      var f=$("form",qzDock), sel=$("select",qzDock), i=$("input",qzDock), er=$(".qz-err",qzDock);
+      function isBR(){return sel.value==="55"}
+      function sync(){var d=i.value.replace(/\D/g,"");i.value=isBR()?maskBR(d):d.slice(0,14);i.placeholder=isBR()?"(11) 91234-5678":"Número com código de área"}
+      i.focus({preventScroll:true});
+      i.addEventListener("input",function(){var end=i.selectionStart===i.value.length;sync();if(end)i.setSelectionRange(i.value.length,i.value.length);i.classList.remove("err");er.textContent=""});
+      sel.addEventListener("change",function(){sync();i.focus()});
+      f.addEventListener("submit",function(e){
+        e.preventDefault(); var d=i.value.replace(/\D/g,""), ok;
+        if(isBR()) ok=(d.length===10||(d.length===11&&d.charAt(2)==="9"))&&d.charAt(0)!=="0";
+        else ok=d.length>=6&&d.length<=14;
+        if(!ok){i.classList.add("err");er.textContent=isBR()?"Digite um WhatsApp válido com DDD. Ex.: (11) 91234-5678":"Digite um número válido com o código de área.";i.focus();return}
+        clearDock(); res({e164:"+"+sel.value+d, display:"+"+sel.value+" "+(isBR()?maskBR(d):d)});
+      });
+    });
+  }
+
+  function askOptions(list,o){
+    o=o||{};
+    return new Promise(function(res){
+      dock((o.search?'<input class="qz-in qz-search" type="search" placeholder="'+esc(o.search)+'" aria-label="'+esc(o.search)+'">':"")+'<div class="qz-opts" role="group"></div>');
+      var box=$(".qz-opts",qzDock), s=$(".qz-search",qzDock);
+      function pick(v){clearDock();res(v)}
+      function draw(q){
+        var nq=norm(q||""), items=list.filter(function(x){return !nq||norm(x).indexOf(nq)>-1});
+        box.innerHTML=items.map(function(x){return '<button type="button" class="qz-opt">'+esc(x)+'</button>'}).join("")+
+          (q&&q.trim().length>1&&!items.some(function(x){return norm(x)===nq})?'<button type="button" class="qz-opt new" data-v="'+esc(q.trim())+'">Usar “'+esc(q.trim())+'”</button>':"");
+        $$(".qz-opt",box).forEach(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-v")||b.textContent)})});
+      }
+      draw("");
+      if(s){
+        s.focus({preventScroll:true});
+        s.addEventListener("input",function(){draw(s.value)});
+        s.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var b=$(".qz-opt",box);b&&b.click()}});
+      } else {var b=$(".qz-opt",box);b&&b.focus({preventScroll:true})}
+      scrollEnd();
+    });
+  }
+
+  /* --- Envio (Google Sheets via Apps Script) --- */
+  function utm(){
+    var p=new URLSearchParams(location.search), o={};
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){if(p.get(k))o[k]=p.get(k)});
+    return o;
+  }
+  /* text/plain evita o preflight de CORS, que o Apps Script não responde.
+     wantReply=true lê o JSON devolvido (link individual da reunião); se a leitura
+     falhar, reenvia em no-cors para garantir o registro (o script ignora repetidos pelo leadId). */
+  function send(etapa,wantReply){
+    if(!CFG.leadEndpoint||!window.fetch)return Promise.resolve(null);
+    var body=JSON.stringify(Object.assign({origem:"landing-bcashback-quiz",etapa:etapa,enviadoEm:new Date().toISOString(),pagina:location.href.split("#")[0]},utm(),S));
+    var opts={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body};
+    function blind(){return fetch(CFG.leadEndpoint,Object.assign({mode:"no-cors",keepalive:true},opts)).then(function(){return null},function(){return null})}
+    if(!wantReply)return Promise.race([blind(),new Promise(function(r){setTimeout(function(){r(null)},4000)})]);
+    var p=fetch(CFG.leadEndpoint,opts).then(function(r){return r.json()}).catch(function(){return blind()});
+    return Promise.race([p,new Promise(function(r){setTimeout(function(){r(null)},20000)})]);
+  }
+
+  /* --- Fluxo --- */
+  function run(){
+
+    return say("Olá! 👋 Aqui é o time de especialistas da <b>"+esc(QZ.brand)+"</b>.")
+    .then(function(){return say("Em menos de 2 minutos vou entender o seu negócio e te mostrar como implementar a <b>moeda própria da sua loja</b>, lastreada 1:1 no dólar, com cashback que fideliza e gera caixa antecipado. Quer aplicar isso no seu negócio hoje?")})
+    .then(function(){return askOptions(["Sim, quero aplicar hoje","Quero entender melhor primeiro"])})
+    .then(function(a){me(a);return say(a.indexOf("Sim")===0?"Ótimo, vamos direto ao ponto.":"Perfeito. Na reunião você vê tudo funcionando na prática. Antes, só alguns dados rápidos.")})
+    .then(function(){return say("Como posso te chamar?")})
+    .then(function(){return askText({placeholder:"Digite seu nome",autocomplete:"name",validate:function(v){return v.length<2?"Digite seu nome para continuar.":null}})})
+    .then(function(v){
+      me(v); var p=v.split(" "); S.nome=p[0]; S.sobrenome=p.slice(1).join(" ");
+      if(S.sobrenome)return say("Prazer, <b>"+esc(S.nome)+"</b>!");
+      return say("Prazer, <b>"+esc(S.nome)+"</b>! E o seu sobrenome?")
+        .then(function(){return askText({placeholder:"Seu sobrenome",autocomplete:"family-name",skip:"Pular esta etapa"})})
+        .then(function(s){me(s||"Prefiro pular");S.sobrenome=s});
+    })
+    .then(function(){return say("Qual é o seu WhatsApp? É por ele que vamos confirmar a sua reunião.")})
+    .then(askPhone)
+    .then(function(w){me(w.display);S.whatsapp=w.e164;S.whatsappFormatado=w.display;return say("Qual é o nome da sua empresa?")})
+    .then(function(){return askText({placeholder:"Nome da empresa",autocomplete:"organization",validate:function(v){return v.length<2?"Digite o nome da empresa.":null}})})
+    .then(function(v){me(v);S.empresa=v;return say("Em qual segmento a <b>"+esc(v)+"</b> atua?")})
+    .then(function(){return askOptions(SEGMENTOS,{search:"Buscar segmento…"})})
+    .then(function(v){me(v);S.segmento=v;return say("Qual é o seu cargo na empresa?")})
+    .then(function(){return askOptions(CARGOS)})
+    .then(function(v){me(v);S.cargo=v;return say("Qual é a faixa de faturamento mensal da empresa?")})
+    .then(function(){return askOptions(FATURAMENTO)})
+    .then(function(v){me(v);S.faturamento=v;return say("Para finalizar: qual é o seu melhor e-mail?")})
+    .then(function(){return askText({type:"email",inputmode:"email",autocomplete:"email",placeholder:"seu@email.com",validate:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?null:"Digite um e-mail válido. Ex.: nome@empresa.com"}})})
+    .then(function(v){
+      me(v); S.email=v.toLowerCase(); send("lead_qualificado");
+      return say("Tudo certo! Analisei o seu cenário e você tem o perfil ideal para implementar a nossa estratégia.");
+    })
+    .then(function(){return say("Quer descobrir na prática o que está faltando para o seu negócio multiplicar as vendas e atrair clientes todos os dias?")})
+    .then(function(){return say("Então agende sua reunião de apresentação com nossos especialistas agora mesmo. Escolha um horário na agenda:")})
+    .then(showCalendar)
+    .catch(function(e){if(e!=="cancel")throw e});
+  }
+
+  /* --- Agenda --- */
+  var card, view, selDay, selTime;
+  var TZ=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
+  var TZL=/Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Maceio|Araguaina/.test(TZ)?"horário de Brasília":"seu fuso horário";
+  function day0(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+  function same(a,b){return a&&b&&a.getTime()===b.getTime()}
+  function maxDay(){var d=day0(new Date());d.setDate(d.getDate()+QZ.daysAhead);return d}
+  function slotsFor(d){
+    var now=new Date(), lim=now.getTime()+60*60*1000;
+    return QZ.slots.filter(function(t){var p=t.split(":");return new Date(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1]).getTime()>lim});
+  }
+  function isAvail(d){return d>=day0(new Date())&&d<=maxDay()&&QZ.workDays.indexOf(d.getDay())>-1&&slotsFor(d).length>0}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  function longDate(d){return d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}
+  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function nowText(){var n=new Date();return "Agora: "+n.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"})+" · "+n.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" ("+TZL+")"}
+
+  function showCalendar(){
+    card=document.createElement("div"); card.className="qz-card";
+    qzBody.appendChild(card);
+    var first=day0(new Date()); while(!isAvail(first)&&first<=maxDay())first.setDate(first.getDate()+1);
+    selDay=isAvail(first)?first:null; selTime=null;
+    view=new Date((selDay||first).getFullYear(),(selDay||first).getMonth(),1);
+    renderCal();
+    var t=token; nowTimer=setInterval(function(){if(t!==token)return;var n=$(".cal-now span",card);if(n)n.textContent=nowText()},30000);
+    setTimeout(function(){qzBody.scrollTop=card.offsetTop-80},50);
+  }
+  function renderCal(){
+    var today=day0(new Date()), y=view.getFullYear(), m=view.getMonth();
+    var canPrev=new Date(y,m,1)>new Date(today.getFullYear(),today.getMonth(),1);
+    var canNext=new Date(y,m+1,1)<=maxDay();
+    var h='<div class="cal-t">Agende sua reunião de apresentação</div><div class="cal-s"><i></i>Reunião ao vivo com o time · online</div>'+
+      '<div class="cal-nav"><button type="button" class="prev" aria-label="Mês anterior"'+(canPrev?"":" disabled")+'><svg class="i"><use href="#i-chev"/></svg></button><b>'+cap(view.toLocaleDateString("pt-BR",{month:"long",year:"numeric"}))+'</b><button type="button" class="next" aria-label="Próximo mês"'+(canNext?"":" disabled")+'><svg class="i"><use href="#i-chev"/></svg></button></div>'+
+      '<div class="cal-grid">'+["D","S","T","Q","Q","S","S"].map(function(w){return '<div class="wd">'+w+'</div>'}).join("");
+    var off=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
+    for(var i=0;i<off;i++)h+='<div></div>';
+    for(var d=1;d<=days;d++){
+      var dt=new Date(y,m,d), av=isAvail(dt), cls="cal-d"+(av?" av":"")+(same(dt,today)?" today":"")+(same(dt,selDay)?" sel":"");
+      h+=av?'<button type="button" class="'+cls+'" data-d="'+d+'" aria-label="'+esc(longDate(dt))+'"'+(same(dt,selDay)?' aria-pressed="true"':"")+'>'+d+'</button>':'<div class="'+cls+'">'+d+'</div>';
+    }
+    h+='</div><div class="cal-now"><svg class="i"><use href="#i-watch"/></svg><span>'+nowText()+'</span></div>';
+    if(selDay){
+      h+='<div class="cal-h">Horários disponíveis para '+esc(longDate(selDay))+':</div><div class="cal-slots">'+slotsFor(selDay).map(function(t){return '<button type="button" class="cal-slot">'+t+'</button>'}).join("")+'</div>';
+    } else h+='<div class="cal-empty">Nenhum dia disponível neste mês. Veja o próximo mês.</div>';
+    card.innerHTML=h;
+    var pv=$(".prev",card), nx=$(".next",card);
+    pv.addEventListener("click",function(){view=new Date(y,m-1,1);renderCal()});
+    nx.addEventListener("click",function(){view=new Date(y,m+1,1);renderCal()});
+    $$(".cal-d.av",card).forEach(function(b){b.addEventListener("click",function(){selDay=new Date(y,m,+b.getAttribute("data-d"));renderCal();var s=$(".cal-slot",card);s&&s.focus({preventScroll:true})})});
+    $$(".cal-slot",card).forEach(function(b){b.addEventListener("click",function(){selTime=b.textContent;renderConfirm()})});
+  }
+  function whenText(){return longDate(selDay)+" às "+selTime}
+  function renderConfirm(){
+    card.innerHTML='<div class="qz-conf"><div class="ic-r"><svg class="i"><use href="#i-watch"/></svg></div><h4>Confirme o seu horário</h4><div class="qz-when">'+esc(whenText())+'</div>'+
+      '<p>Nossa agenda é concorrida e esse horário fica reservado só pra você. Confirma que vai participar da reunião ao vivo nesse horário?</p>'+
+      '<div class="qz-acts"><button type="button" class="btn btn-cta" data-a="ok">Confirmar agendamento</button><button type="button" class="btn btn-ghost" data-a="back">Escolher outro horário</button></div></div>';
+    var ok=$('[data-a="ok"]',card);
+    ok.focus({preventScroll:true}); qzBody.scrollTop=card.offsetTop-80;
+    $('[data-a="back"]',card).addEventListener("click",function(){selTime=null;renderCal()});
+    ok.addEventListener("click",function(){
+      ok.disabled=true; ok.innerHTML='<span class="spin"></span>Reservando…';
+      var hm=selTime.split(":"), ini=new Date(selDay.getFullYear(),selDay.getMonth(),selDay.getDate(),+hm[0],+hm[1]);
+      S.reuniaoData=iso(selDay); S.reuniaoHora=selTime; S.reuniaoTexto=whenText(); S.fuso=TZ;
+      S.reuniaoInicio=ini.toISOString(); S.reuniaoFim=new Date(ini.getTime()+QZ.meetingDurationMin*60000).toISOString();
+      var t=token; send("reuniao_agendada",true).then(function(r){
+        if(t!==token)return;
+        S.meetingLink=(r&&r.meetingLink)||QZ.meetingLink||"";
+        renderDone();
+      });
+    });
+  }
+  function renderDone(){
+    if(nowTimer){clearInterval(nowTimer);nowTimer=null}
+    var nomeTodo=(S.nome+" "+(S.sobrenome||"")).trim();
+    var txt="Olá! Sou "+nomeTodo+", da "+S.empresa+". Acabei de agendar minha reunião de apresentação da "+QZ.brand+" para "+S.reuniaoTexto+" ("+TZL+"). Quero confirmar minha vaga."+(S.meetingLink?" Link da reunião: "+S.meetingLink:"");
+    var wa="https://wa.me/"+String(QZ.whatsappNumber).replace(/\D/g,"")+"?text="+encodeURIComponent(txt);
+    card.innerHTML='<div class="qz-done"><div class="ic-r"><svg class="i"><use href="#i-check"/></svg></div><h4>Horário reservado!</h4><div class="qz-when">'+esc(S.reuniaoTexto)+'</div>'+
+      '<p>Confirme sua vaga no WhatsApp para receber o lembrete e o acesso à reunião.</p>'+
+      '<div class="qz-acts"><a class="btn btn-cta" href="'+esc(wa)+'" target="_blank" rel="noopener"><svg class="i"><use href="#i-msg"/></svg>Confirmar minha vaga no WhatsApp</a><button type="button" class="btn btn-ghost" data-a="link">Ver link de acesso da reunião</button></div><div data-link></div></div>';
+    $('[data-a="link"]',card).addEventListener("click",function(){
+      var box=$("[data-link]",card);
+      if(!S.meetingLink){box.innerHTML='<div class="qz-link"><span>Seu link individual de acesso será enviado no seu WhatsApp e no e-mail '+esc(S.email)+' assim que você confirmar a vaga.</span></div>';return}
+      box.innerHTML='<div class="qz-link"><a href="'+esc(S.meetingLink)+'" target="_blank" rel="noopener">'+esc(S.meetingLink)+'</a><button type="button">Copiar</button></div>';
+      var cb=$(".qz-link button",box);
+      cb.addEventListener("click",function(){
+        var done=function(){cb.textContent="Copiado!";setTimeout(function(){cb.textContent="Copiar"},1800)};
+        if(navigator.clipboard)navigator.clipboard.writeText(S.meetingLink).then(done,function(){});
+      });
+      scrollEnd();
+    });
+    $(".btn-cta",card).focus({preventScroll:true}); qzBody.scrollTop=card.offsetTop-80;
+    say("Pronto, <b>"+esc(S.nome)+"</b>! Sua reunião está agendada. Clique no botão acima para confirmar sua vaga no WhatsApp.").catch(function(){});
+  }
 
   window.BCB = {open:openModal, close:closeModal};
 })();
